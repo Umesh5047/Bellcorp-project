@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import axios from 'axios';
+import { api } from '../api';
 import TransactionModal from '../components/TransactionModal';
 
 const fmt = (n) => new Intl.NumberFormat('en-US', { style:'currency', currency:'USD' }).format(n || 0);
@@ -45,7 +45,7 @@ export default function Explorer() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const r = await axios.get('/api/transactions', {
+      const r = await api.get('/api/transactions', {
         params: { page, limit:15, search, category, type, dateFrom, dateTo, amountMin, amountMax, sortBy, sortOrder }
       });
       const rows = r.data.transactions;
@@ -83,7 +83,7 @@ export default function Explorer() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this transaction?')) return;
-    await axios.delete(`/api/transactions/${id}`);
+    await api.delete(`/api/transactions/${id}`);
     setAllRows(r => r.filter(t => t._id !== id));
     setPagination(p => ({ ...p, total: p.total - 1 }));
   };

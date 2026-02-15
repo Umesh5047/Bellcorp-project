@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { api } from '../api';
 
 const CATEGORIES = [
   'Food & Dining','Shopping','Transportation','Entertainment',
@@ -37,9 +37,9 @@ export default function TransactionModal({ transaction, onClose, onSaved }) {
     setError('');
     try {
       if (editing) {
-        await axios.put(`/api/transactions/${transaction._id}`, form);
+        await api.put(`/api/transactions/${transaction._id}`, form);
       } else {
-        await axios.post('/api/transactions', form);
+        await api.post('/api/transactions', form);
       }
       onSaved();
     } catch (err) {
