@@ -37,6 +37,19 @@ npm run dev
 
 ---
 
+## Deployment
+
+For production deployment to **Vercel (Frontend) + Render (Backend)**:
+
+👉 **[See DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md)**
+
+Quick summary:
+1. Deploy backend to Render (free)
+2. Set `REACT_APP_API_URL` environment variable on Vercel
+3. Redeploy frontend
+
+---
+
 ## Features
 
 ### Auth

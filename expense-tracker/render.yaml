@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bellcorp-expense-api
+    env: node
+    plan: free
+    buildCommand: "cd backend && npm install"
+    startCommand: "cd backend && npm start"
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://expense-tracker:expense12345@cluster0.j0w6fqv.mongodb.net/expense_tracker?retryWrites=true&w=majority
+      - key: JWT_SECRET
+        value: e9981ce7bfa51dc3a858f6d77747e1f8866808f883e7266b27b3a51cd79d3734d2df5b1c6a13d239e6898295435e261fb57947bb9bde52cc22d187581336e5ba
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: PORT
+        value: 5000
